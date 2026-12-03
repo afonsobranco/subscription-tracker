@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Subscription Tracker</title>
   <meta name="description" content="Track your subscriptions: monthly and yearly totals, upcoming renewals, free-trial endings and calendar reminders. Stored only on your device.">
-  <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f120e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1210" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
@@ -22,18 +22,18 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f7f4;
+      --bg: #f5f7f6;
       --surface: #ffffff;
-      --surface-2: #f1f3ee;
-      --border: #e3e6de;
-      --border-strong: #cdd2c5;
-      --text: #161a13;
-      --muted: #5a6253;
-      --faint: #858c7d;
-      --accent: #4d7c0f;
-      --accent-strong: #3f6212;
+      --surface-2: #eef3f0;
+      --border: #e0e7e3;
+      --border-strong: #cad3ce;
+      --text: #121a16;
+      --muted: #55635c;
+      --faint: #83908a;
+      --accent: #047857;
+      --accent-strong: #065f46;
       --accent-ink: #ffffff;
-      --accent-soft: rgba(101, 163, 13, 0.12);
+      --accent-soft: rgba(5, 150, 105, 0.12);
       --warn: #b45309;
       --warn-soft: rgba(217, 119, 6, 0.11);
       --danger: #b91c1c;
@@ -47,9 +47,9 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg: #0f120e; --surface: #171b15; --surface-2: #1e231b; --border: #2a3026; --border-strong: #3a4234;
-        --text: #e8ebe3; --muted: #a0a898; --faint: #737b6b;
-        --accent: #a3e635; --accent-strong: #bef264; --accent-ink: #1a2e05; --accent-soft: rgba(163, 230, 53, 0.12);
+        --bg: #0d1210; --surface: #151b18; --surface-2: #1b231f; --border: #26302b; --border-strong: #35413b;
+        --text: #e6ece9; --muted: #9ca9a3; --faint: #6f7c76;
+        --accent: #34d399; --accent-strong: #6ee7b7; --accent-ink: #022c22; --accent-soft: rgba(52, 211, 153, 0.12);
         --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.12);
         --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.12);
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.45); --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.6);
@@ -57,9 +57,9 @@
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #0f120e; --surface: #171b15; --surface-2: #1e231b; --border: #2a3026; --border-strong: #3a4234;
-      --text: #e8ebe3; --muted: #a0a898; --faint: #737b6b;
-      --accent: #a3e635; --accent-strong: #bef264; --accent-ink: #1a2e05; --accent-soft: rgba(163, 230, 53, 0.12);
+      --bg: #0d1210; --surface: #151b18; --surface-2: #1b231f; --border: #26302b; --border-strong: #35413b;
+      --text: #e6ece9; --muted: #9ca9a3; --faint: #6f7c76;
+      --accent: #34d399; --accent-strong: #6ee7b7; --accent-ink: #022c22; --accent-soft: rgba(52, 211, 153, 0.12);
       --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.12);
       --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.12);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.45); --shadow-lg: 0 16px 44px rgba(0, 0, 0, 0.6);
@@ -172,7 +172,7 @@
     }
     .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .field::placeholder { color: var(--faint); }
-    select.field { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23858c7d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
+    select.field { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2383908a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; }
     input[type="date"].field { display: block; -webkit-appearance: none; appearance: none; line-height: 44px; }
     input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
     .label { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
@@ -290,7 +290,7 @@
       border: 0; padding: 0; color: var(--text); background: var(--surface); box-shadow: var(--shadow-lg);
       width: 100%; max-width: 100%; max-height: 100%; height: 100%; margin: 0; border-radius: 0;
     }
-    dialog::backdrop { background: rgba(10, 14, 8, 0.5); }
+    dialog::backdrop { background: rgba(6, 14, 10, 0.5); }
     dialog[open] { display: flex; flex-direction: column; }
     .dlg-head { display: flex; align-items: center; gap: 8px; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left)); border-bottom: 1px solid var(--border); flex: none; }
     .dlg-head h2 { flex: 1; font-size: 17px; margin: 0; }
@@ -323,9 +323,9 @@
       display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; min-height: 50px;
       background: var(--text); color: var(--bg); border-radius: 14px; box-shadow: var(--shadow-lg); font-size: 14.5px;
     }
-    .toast button { border: 0; background: transparent; color: #bef264; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 8px; }
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toast button { color: #3f6212; } }
-    :root[data-theme="dark"] .toast button { color: #3f6212; }
+    .toast button { border: 0; background: transparent; color: #6ee7b7; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 8px; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .toast button { color: #065f46; } }
+    :root[data-theme="dark"] .toast button { color: #065f46; }
 
     /* Desktop */
     @media (min-width: 860px) {

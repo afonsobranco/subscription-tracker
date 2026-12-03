@@ -292,8 +292,8 @@ function applyTheme() {
   const btn = $('#theme-btn');
   btn.innerHTML = icon(eff === 'dark' ? 'sun' : 'moon');
   btn.setAttribute('aria-label', eff === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-  const bg = eff === 'dark' ? '#0f120e' : '#f6f7f4';
-  $$('meta[name="theme-color"]').forEach(m => { if (c === 'system') m.content = m.media.includes('dark') ? '#0f120e' : '#f6f7f4'; else m.content = bg; });
+  const bg = eff === 'dark' ? '#0d1210' : '#f5f7f6';
+  $$('meta[name="theme-color"]').forEach(m => { if (c === 'system') m.content = m.media.includes('dark') ? '#0d1210' : '#f5f7f6'; else m.content = bg; });
   $$('#theme-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === c)));
 }
 function setTheme(c) { if (c === 'system') lsDel(THEME_KEY); else lsSet(THEME_KEY, c); applyTheme(); }
