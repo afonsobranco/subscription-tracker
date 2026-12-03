@@ -1,0 +1,6 @@
+{
+  "name": "subscription-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/core.test.mjs" }
+}
