@@ -1,7 +1,7 @@
 /* Subscription Tracker service worker. Scoped to its own folder (registered as ./sw.js).
    Network first with a short timeout, falling back to the cache, so it always works offline
    and picks up new versions when online. Bump VERSION when the shell changes. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'subscription-tracker-' + VERSION;
 const SHELL = ['./', './index.html', './core.js', './app.js', './manifest.webmanifest',
   './icons/favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
