@@ -1,13 +1,15 @@
 /* Subscription Tracker service worker. Scoped to its own folder (registered as ./sw.js).
    Network first with a short timeout, falling back to the cache, so it always works offline
    and picks up new versions when online. Bump VERSION when the shell changes. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'subscription-tracker-' + VERSION;
 const SHELL = ['./', './index.html', './core.js', './app.js', './manifest.webmanifest',
   './icons/favicon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+// The shared sync module on the hub (best effort: if it can't be fetched, the app still installs and works without sync).
+const SYNC = ['/sync/v1/tuna-sync.js', '/sync/v1/config.js'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).then(() => Promise.all(SYNC.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -26,7 +28,10 @@ function fromNetwork(req, ms) {
 self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  const inScope = url.pathname.startsWith(new URL(self.registration.scope).pathname);
+  const isSync = url.pathname.startsWith('/sync/v1/') && !url.pathname.endsWith('.html');
+  if (!inScope && !isSync) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {

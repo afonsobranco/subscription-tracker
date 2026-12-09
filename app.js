@@ -36,9 +36,14 @@ function load() {
   ui.q = '';
 }
 
-function save() {
+function persist() {
   const ok = lsSet(KEY, JSON.stringify({ version: C.DATA_VERSION, subs: state.subs, settings: state.settings }));
   $('#storage-banner').hidden = ok;
+}
+/* Every normal save also tells Tuna Sync (Drive) that something changed. Pulls from Drive use persist() so they never echo back. */
+function save() {
+  persist();
+  try { window.TunaSync?.changed('subscription-tracker'); } catch (e) {}
 }
 function saveUI() { lsSet(UI_KEY, JSON.stringify({ cat: ui.cat, status: ui.status, sort: ui.sort, nudgeHidden: ui.nudgeHidden })); }
 
@@ -717,6 +722,41 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'add') openEditor(null); else setTab(h); });
 window.addEventListener('storage', e => { if (e.key === KEY) { load(); autoAdvance(); renderAll(); } });
 
+/* ---------- Drive sync (Tuna Sync) ---------- */
+function registerSync() {
+  const ts = window.TunaSync;
+  if (!ts || !ts.register) return;
+  ts.register({
+    app: 'subscription-tracker', title: 'Subscription Tracker', schemaVersion: C.DATA_VERSION,
+    // Same shape as the manual backup file (minus its export timestamp), so both go through C.parseBackup.
+    exportData: () => JSON.parse(JSON.stringify(C.backupObject(state.subs, state.settings))),
+    importData: (d) => {
+      let subs = [], settings = C.defaultSettings();
+      if (d) {
+        const p = C.parseBackup(JSON.stringify(d));
+        subs = p.subs.map(s => C.advance(s, today));
+        settings = p.settings || settings;
+      }
+      state = { subs, settings };
+      persist();
+      // The data under the screen was replaced: close anything that was editing the old copy and drop the old undo.
+      hideToast();
+      if ($('#editor').open) $('#editor').close();
+      if ($('#import-dlg').open) $('#import-dlg').close();
+      pendingImport = null;
+      if (ui.cat !== 'all' && !settings.categories.some(c => c.id === ui.cat)) { ui.cat = 'all'; saveUI(); }
+      renderAll();
+    },
+    clearData: () => { state = { subs: [], settings: C.defaultSettings() }; persist(); hideToast(); renderAll(); },
+    isEmpty: (d) => !d || !Array.isArray(d.subscriptions) || d.subscriptions.length === 0,
+    summarize: (d) => {
+      const n = (d.subscriptions || []).length;
+      const active = (d.subscriptions || []).filter(s => s.active).length;
+      return `${plural(n, 'subscription')}${n && active !== n ? ` (${active} active)` : ''}`;
+    },
+  });
+}
+
 /* ---------- Start ---------- */
 load();
 autoAdvance();
@@ -726,6 +766,7 @@ const startHash = location.hash.slice(1);
 setTab(startHash === 'add' ? 'overview' : startHash, { scroll: false });
 if (startHash === 'add') openEditor(null); // home-screen shortcut
 scheduleMidnight();
+registerSync();
 $('#ics-note').textContent = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'On iPhone, open the downloaded file (or use Share → Calendar) and tap "Add All".' : 'Open the downloaded file to add it to your calendar app.';
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

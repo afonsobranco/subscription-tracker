@@ -294,8 +294,14 @@ export function parseBackup(text) {
   return { subs, settings, errors };
 }
 
+/* The backup as a plain object, with nothing time-dependent in it, so the manual backup file and the Drive copy share one format. */
+export function backupObject(subs, settings) {
+  return { app: APP_ID, version: DATA_VERSION, settings, subscriptions: subs };
+}
+
 export function makeBackup(subs, settings, now = new Date()) {
-  return JSON.stringify({ app: APP_ID, version: DATA_VERSION, exported: now.toISOString(), settings, subscriptions: subs }, null, 2);
+  const { app, version, ...rest } = backupObject(subs, settings);
+  return JSON.stringify({ app, version, exported: now.toISOString(), ...rest }, null, 2);
 }
 
 /* Merge imported subscriptions into existing ones: same id → replaced, others added. */

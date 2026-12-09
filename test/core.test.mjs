@@ -237,4 +237,22 @@ t('icsFold keeps multi-byte characters whole', () => {
   for (const p of parts) assert.ok(new TextEncoder().encode(p).length <= 75);
 });
 
+/* Drive sync shares the manual backup's format and validator */
+t('backupObject: no time-dependent fields; Drive copy round-trips through parseBackup unchanged', () => {
+  const settings = C.defaultSettings(); settings.mainCurrency = 'USD'; settings.rates = C.ratesFor('USD'); settings.lastBackup = '2026-12-01';
+  const subs = C.exampleSubs('2026-12-09').map(s => C.advance(s, '2026-12-09'));
+  const o = C.backupObject(subs, settings);
+  assert.ok(!('exported' in o));
+  assert.deepEqual(JSON.parse(JSON.stringify(o)), o);
+  const p = C.parseBackup(JSON.stringify(o));
+  assert.deepEqual(p.errors, []);
+  assert.deepEqual(p.subs, subs);
+  assert.deepEqual(p.settings, settings);
+  assert.deepEqual(C.backupObject(p.subs, p.settings), o, 'export → import → export is identical');
+  const file = JSON.parse(C.makeBackup(subs, settings, new Date('2026-12-09T10:00:00Z')));
+  assert.equal(file.exported, '2026-12-09T10:00:00.000Z');
+  delete file.exported;
+  assert.deepEqual(file, o, 'manual backup file = Drive copy + export time');
+});
+
 console.log(`${passed} tests passed${process.exitCode ? ', some failed' : ''}`);
